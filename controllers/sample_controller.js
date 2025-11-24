@@ -8,10 +8,7 @@ const handleSampleResponse = (req) => {
     let message = [];
     let mod10pass = 'false';
     let authentication_flag = 'false';
-    let parameters = {
-        "mod10pass" : mod10pass,
-        "authentication_flag" : authentication_flag
-    }
+    
     console.log('the tag value is : ' +tag);
 
     if(tag==='sampleResponse'){
@@ -37,6 +34,10 @@ const handleSampleResponse = (req) => {
     }
     else{
         message = ['Webhook response active']
+    }
+    let parameters = {
+        "mod10pass" : mod10pass,
+        "authentication_flag" : authentication_flag
     }
 
     return util.formatResponseForDialogflow(
